@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('loan_transactions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->date('loan_date');
             $table->date('return_date')->nullable();
             $table->string('purpose')->nullable();

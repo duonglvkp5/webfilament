@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('document_numbers', function (Blueprint $table) {
             $table->id();
             $table->string('number_code')->unique();
-            $table->foreignId('rule_id')->constrained('numbering_rules')->onDelete('cascade');
+            $table->foreignId('rule_id')->constrained('numbering_rules')->cascadeOnDelete();
             $table->timestamp('generated_at');
             $table->timestamps();
         });

@@ -4,12 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class StoredFile extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'stored_file_id';
 
     protected $fillable = [
         'document_id',
@@ -20,16 +19,16 @@ class StoredFile extends Model
     /**
      * Quan hệ: Thuộc về một tài liệu
      */
-    public function document()
+    public function document():belongsTo
     {
-        return $this->belongsTo(Document::class, 'document_id');
+        return $this->belongsTo(Document::class);
     }
 
     /**
      * Quan hệ: Thuộc về một hộp lưu trữ
      */
-    public function box()
+    public function box():belongsTo
     {
-        return $this->belongsTo(StorageBox::class, 'box_id');
+        return $this->belongsTo(StorageBox::class);
     }
 }

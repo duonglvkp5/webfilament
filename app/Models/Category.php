@@ -4,12 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany; 
 
 class Category extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'category_id';
 
     protected $fillable = [
         'name',
@@ -22,32 +22,32 @@ class Category extends Model
     /**
      * Quan hệ: Danh mục thuộc một phòng ban
      */
-    public function department()
+    public function department() : belongsTo
     {
-        return $this->belongsTo(Department::class, 'department_id');
+        return $this->belongsTo(Department::class);
     }
 
     /**
      * Quan hệ: Danh mục thuộc một mảng công việc
      */
-    public function workArea()
+    public function workArea(): belongsTo
     {
-        return $this->belongsTo(WorkArea::class, 'work_area_id');
+        return $this->belongsTo(WorkArea::class);
     }
 
     /**
      * Quan hệ: Danh mục áp dụng một chính sách lưu trữ
      */
-    public function retentionPolicy()
+    public function retentionPolicy(): belongsTo
     {
-        return $this->belongsTo(RetentionPolicy::class, 'retention_policy_id');
+        return $this->belongsTo(RetentionPolicy::class);
     }
 
     /**
      * Quan hệ: Một danh mục có nhiều tài liệu
      */
-    public function documents()
+    public function documents():hasMany
     {
-        return $this->hasMany(Document::class, 'category_id');
+        return $this->hasMany(Document::class);
     }
 }

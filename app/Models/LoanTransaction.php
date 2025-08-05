@@ -4,12 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class LoanTransaction extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'loan_id';
 
     protected $fillable = [
         'user_id',
@@ -22,16 +22,16 @@ class LoanTransaction extends Model
     /**
      * Quan hệ: lượt mượn thuộc về một người dùng
      */
-    public function user()
+    public function user(): belongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class);
     }
 
     /**
      * Quan hệ: một lượt mượn có thể chứa nhiều mục chi tiết
      */
-    public function borrowedItems()
+    public function borrowedItems():hasMany
     {
-        return $this->hasMany(BorrowedItem::class, 'loan_id');
+        return $this->hasMany(BorrowedItem::class);
     }
 }

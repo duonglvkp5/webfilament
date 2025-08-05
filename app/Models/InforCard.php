@@ -4,12 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class InforCard extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'card_id';
 
     protected $fillable = [
         'document_id',
@@ -21,15 +20,15 @@ class InforCard extends Model
     /**
      * Quan hệ: Phiếu tin thuộc về một tài liệu
      */
-    public function document()
+    public function document():belongsTo
     {
-        return $this->belongsTo(Document::class, 'document_id');
+        return $this->belongsTo(Document::class);
     }
 
     /**
      * Quan hệ: Người tạo phiếu tin
      */
-    public function creator()
+    public function creator(): belongsTo
     {
         return $this->belongsTo(User::class, 'created_by', 'user_id');
     }

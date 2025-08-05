@@ -4,12 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TableOfContent extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'toc_id';
 
     protected $fillable = [
         'document_id',
@@ -20,8 +19,8 @@ class TableOfContent extends Model
     /**
      * Quan hệ: Mỗi mục lục thuộc một tài liệu
      */
-    public function document()
+    public function document():belongsTo
     {
-        return $this->belongsTo(Document::class, 'document_id');
+        return $this->belongsTo(Document::class);
     }
 }

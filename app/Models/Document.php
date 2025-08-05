@@ -4,12 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Document extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'document_id';
 
     protected $fillable = [
         'title',
@@ -22,56 +22,56 @@ class Document extends Model
     /**
      * Quan hệ: Tài liệu thuộc 1 danh mục
      */
-    public function category()
+    public function category(): belongsTo
     {
-        return $this->belongsTo(Category::class, 'category_id');
+        return $this->belongsTo(Category::class);
     }
 
     /**
      * Quan hệ: Tài liệu có thể gắn với 1 chính sách lưu trữ
      */
-    public function retentionPolicy()
+    public function retentionPolicy(): belongsTo
     {
-        return $this->belongsTo(RetentionPolicy::class, 'retention_policy_id');
+        return $this->belongsTo(RetentionPolicy::class);
     }
 
     /**
      * Quan hệ: Tài liệu có thể có số hiệu
      */
-    public function documentNumber()
+    public function documentNumber():belongsTo
     {
-        return $this->belongsTo(DocumentNumber::class, 'document_number_id');
+        return $this->belongsTo(DocumentNumber::class);
     }
 
     /**
      * Quan hệ: Tài liệu có nhiều phiếu tin
      */
-    public function informationCards()
+    public function informationCards():hasMany
     {
-        return $this->hasMany(InformationCard::class, 'document_id');
+        return $this->hasMany(InformationCard::class);
     }
 
     /**
      * Quan hệ: Tài liệu có nhiều mục lục
      */
-    public function tableOfContents()
+    public function tableOfContents():hasMany
     {
-        return $this->hasMany(TableOfContent::class, 'document_id');
+        return $this->hasMany(TableOfContent::class);
     }
 
     /**
      * Quan hệ: Tài liệu có thể được lưu trữ trong nhiều hộp
      */
-    public function storedFiles()
+    public function storedFiles(): hasMany
     {
-        return $this->hasMany(StoredFile::class, 'document_id');
+        return $this->hasMany(StoredFile::class);
     }
 
     /**
      * Quan hệ: Tài liệu có thể nằm trong nhiều lượt mượn
      */
-    public function borrowedItems()
+    public function borrowedItems():hasMany
     {
-        return $this->hasMany(BorrowedItem::class, 'document_id');
+        return $this->hasMany(BorrowedItem::class);
     }
 }

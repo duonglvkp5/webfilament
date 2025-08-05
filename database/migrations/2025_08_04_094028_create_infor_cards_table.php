@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('infor_cards', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('document_id')->constrained('documents')->onDelete('cascade');
+            $table->foreignId('document_id')->constrained('documents')->cascadeOnDelete();
             $table->text('summary');
             $table->string('keywords')->nullable();
-            $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+            $table->foreignId('created_by')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });
     }

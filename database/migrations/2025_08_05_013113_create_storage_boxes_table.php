@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('storage_boxes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('shelf_id')->constrained('shelves')->onDelete('cascade');
+            $table->foreignId('shelf_id')->constrained('shelves')->cascadeOnDelete();
             $table->string('box_code')->unique();
             $table->string('box_type');
             $table->integer('document_count')->default(0);

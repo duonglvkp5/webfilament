@@ -4,12 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class WorkArea extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'work_area_id';
 
     protected $fillable = [
         'name',
@@ -19,8 +18,8 @@ class WorkArea extends Model
     /**
      * Quan hệ: Một WorkArea có nhiều Categories
      */
-    public function categories()
+    public function categories():hasMany
     {
-        return $this->hasMany(Category::class, 'work_area_id');
+        return $this->hasMany(Category::class);
     }
 }

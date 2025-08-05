@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description')->nullable();
-            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
+            $table->foreignId('category_id')->constrained('categories')->cascadeOnDelete();
             $table->foreignId('retention_policy_id')->nullable()->constrained('retention_policies')->onDelete('set null');
             $table->foreignId('document_number_id')->nullable()->constrained('document_numbers')->onDelete('set null');
             $table->timestamps();

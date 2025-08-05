@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('borrowed_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('loan_id')->constrained('loan_transactions')->onDelete('cascade');
-            $table->foreignId('document_id')->constrained('documents')->onDelete('cascade');
+            $table->foreignId('loan_id')->constrained('loan_transactions')->cascadeOnDelete();
+            $table->foreignId('document_id')->constrained('documents')->cascadeOnDelete();
             $table->string('condition_before')->nullable();
             $table->string('condition_after')->nullable();
             $table->timestamps();

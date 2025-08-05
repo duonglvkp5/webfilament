@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('project_name')->nullable();
-            $table->foreignId('work_area_id')->constrained('work_areas')->onDelete('cascade');
-            $table->foreignId('department_id')->constrained('departments')->onDelete('cascade');
-            $table->foreignId('retention_policy_id')->constrained('retention_policies')->onDelete('set null')->nullable();
+            $table->foreignId('work_area_id')->constrained('work_areas')->cascadeOnDelete();
+            $table->foreignId('department_id')->constrained('departments')->cascadeOnDelete();
+            $table->foreignId('retention_policy_id')->constrained('retention_policies')->cascadeOnDelete();
             $table->timestamps();
         });
     }

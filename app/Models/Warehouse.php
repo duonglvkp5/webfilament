@@ -4,12 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Warehouse extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'warehouse_id';
 
     protected $fillable = [
         'name',
@@ -21,8 +20,8 @@ class Warehouse extends Model
     /**
      * Quan hệ: Một kho có nhiều giá/kệ
      */
-    public function shelves()
+    public function shelves():hasMany
     {
-        return $this->hasMany(Shelf::class, 'warehouse_id');
+        return $this->hasMany(Shelf::class);
     }
 }

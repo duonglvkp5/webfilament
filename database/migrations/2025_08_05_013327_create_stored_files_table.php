@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('stored_files', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('document_id')->constrained('documents')->onDelete('cascade');
-            $table->foreignId('box_id')->constrained('storage_boxes')->onDelete('cascade');
+            $table->foreignId('document_id')->constrained('documents')->cascadeOnDelete();
+            $table->foreignId('box_id')->constrained('storage_boxes')->cascadeOnDelete();
             $table->enum('status', ['available', 'borrowed', 'lost'])->default('available');
             $table->timestamps();
         });

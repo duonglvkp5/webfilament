@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('table_of_contents', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('document_id')->constrained('documents')->onDelete('cascade');
+            $table->foreignId('document_id')->constrained('documents')->cascadeOnDelete();
             $table->string('section_title');
             $table->integer('page_number');
             $table->timestamps();

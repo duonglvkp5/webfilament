@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('full_name')->after('name');
-            $table->foreignId('department_id')->constrained('departments')->onDelete('cascade')->after('password');
+            $table->foreignId('department_id')->constrained('departments')->cascadeOnDelete()->after('password');
             $table->enum('status', ['active', 'inactive'])->default('active')->after('remember_token');
         });
     }

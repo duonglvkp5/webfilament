@@ -4,12 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany; 
 
 class Department extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'department_id';
 
     protected $fillable = [
         'name',
@@ -20,16 +19,16 @@ class Department extends Model
     /**
      * Quan hệ: Một phòng ban có nhiều người dùng
      */
-    public function users()
+    public function users(): hasMany
     {
-        return $this->hasMany(User::class, 'department_id');
+        return $this->hasMany(User::class);
     }
 
     /**
      * Quan hệ: Một phòng ban có nhiều danh mục (category)
      */
-    public function categories()
+    public function categories(): hasMany
     {
-        return $this->hasMany(Category::class, 'department_id');
+        return $this->hasMany(Category::class);
     }
 }

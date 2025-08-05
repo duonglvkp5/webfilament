@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->enum('type', ['expired', 'borrowed', 'returned'])->default('borrowed');
             $table->text('content');
             $table->timestamp('sent_at');
