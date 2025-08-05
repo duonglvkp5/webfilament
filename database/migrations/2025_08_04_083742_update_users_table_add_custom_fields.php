@@ -11,7 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('full_name')->after('name');
+            $table->foreignId('department_id')->constrained('departments')->onDelete('cascade')->after('password');
+            $table->enum('status', ['active', 'inactive'])->default('active')->after('remember_token');
+        });
     }
 
     /**
@@ -19,6 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn([
+                'full_name', 'department_id', 'status'
+            ]);
+        });
     }
 };

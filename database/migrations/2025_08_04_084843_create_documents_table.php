@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->text('description')->nullable();
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
+            $table->foreignId('retention_policy_id')->nullable()->constrained('retention_policies')->onDelete('set null');
+            $table->foreignId('document_number_id')->nullable()->constrained('document_numbers')->onDelete('set null');
             $table->timestamps();
         });
     }

@@ -30,6 +30,7 @@ class UserResource extends Resource
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255),
+                Forms\Components\TextInput::make('full_name')->required(),
                 Forms\Components\TextInput::make('email')
                     ->email()
                     ->required()
@@ -44,6 +45,13 @@ class UserResource extends Resource
                     ->multiple()
                     ->relationship('roles','name', fn(Builder $query)=> auth()->user()->hasRole('Admin') ? null : $query->where('name','!=','Admin'))
                     ->preload(),
+                Forms\Components\Select::make('status')
+                ->options([
+                    'active' => 'Active',
+                    'inactive' => 'Inactive',
+                ])
+                ->default('active')
+                ->required(),
             ]);
     }
 
@@ -53,7 +61,9 @@ class UserResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
-                
+                Tables\Columns\TextColumn::make('roles.name')
+                    ->label('Roles')
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('email')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')

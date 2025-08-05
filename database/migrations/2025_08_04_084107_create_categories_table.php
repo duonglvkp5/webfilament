@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->id('category_id');
+            $table->id();
             $table->string('name');
             $table->string('project_name')->nullable();
             $table->foreignId('work_area_id')->constrained('work_areas')->onDelete('cascade');

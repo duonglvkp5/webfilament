@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('departments', function (Blueprint $table) {
-            $table->id('department_id');
+            $table->id();
             $table->string('name');
             $table->string('code')->unique();
             $table->string('location')->nullable();
@@ -28,3 +28,4 @@ return new class extends Migration
         Schema::dropIfExists('departments');
     }
 };
+//'department_id'

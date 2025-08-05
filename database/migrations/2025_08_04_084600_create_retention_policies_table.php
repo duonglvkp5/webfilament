@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('retention_policies', function (Blueprint $table) {
-            $table->id('retention_policy_id');
+            $table->id();
             $table->integer('duration'); // in days or years
             $table->date('expiration_date')->nullable();
-            $table->enum('policy_type', ['ngắn hạn', 'dài hạn']);
+            $table->enum('policy_type', ['short_term', 'long_term']);
             $table->timestamps();
         });
     }
