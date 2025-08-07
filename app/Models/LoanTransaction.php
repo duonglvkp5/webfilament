@@ -22,15 +22,15 @@ class LoanTransaction extends Model
     /**
      * Quan hệ: lượt mượn thuộc về một người dùng
      */
-    public function user(): belongsTo
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class,'user_id');
     }
 
     /**
      * Quan hệ: một lượt mượn có thể chứa nhiều mục chi tiết
      */
-    public function borrowedItems():hasMany
+    public function borrowedItems():HasMany
     {
         return $this->hasMany(BorrowedItem::class);
     }

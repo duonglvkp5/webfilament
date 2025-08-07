@@ -19,7 +19,7 @@ class Department extends Model
     /**
      * Quan hệ: Một phòng ban có nhiều người dùng
      */
-    public function users(): hasMany
+    public function users(): HasMany
     {
         return $this->hasMany(User::class);
     }
@@ -27,7 +27,7 @@ class Department extends Model
     /**
      * Quan hệ: Một phòng ban có nhiều danh mục (category)
      */
-    public function categories(): hasMany
+    public function categories(): HasMany
     {
         return $this->hasMany(Category::class);
     }

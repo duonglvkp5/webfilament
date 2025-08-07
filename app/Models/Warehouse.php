@@ -20,7 +20,7 @@ class Warehouse extends Model
     /**
      * Quan hệ: Một kho có nhiều giá/kệ
      */
-    public function shelves():hasMany
+    public function shelves():HasMany
     {
         return $this->hasMany(Shelf::class);
     }

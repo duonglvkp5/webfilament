@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum DocumentType: string
+enum WarehouseEnum: string
 {
     case DIGITAL = 'digital';
     case PAPER = 'paper';

@@ -17,10 +17,11 @@ class PermissionResource extends Resource
 {
     protected static ?string $model = Permission::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-key';
 
     protected static ?string $modelLabel = 'Permission';
-    protected static ?string $navigationGroup = 'Config';
+    protected static ?int $navigationSort = 2;
+    protected static ?string $navigationGroup = 'System & User Management';
 
     public static function form(Form $form): Form
     {

@@ -20,17 +20,17 @@ class BorrowedItem extends Model
     /**
      * Quan hệ: Mỗi mục thuộc một lượt mượn
      */
-    public function loanTransaction() : belongsTo
+    public function loanTransaction() : BelongsTo
     {
-        return $this->belongsTo(LoanTransaction::class);
+        return $this->belongsTo(LoanTransaction::class,'loan_id');
     }
 
     /**
      * Quan hệ: Mỗi mục liên quan đến một tài liệu
      */
-    public function document() : belongsTo
+    public function document() : BelongsTo
     {
-        return $this->belongsTo(Document::class);
+        return $this->belongsTo(Document::class,'document_id');
     }
 }
 

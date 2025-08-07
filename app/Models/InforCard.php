@@ -20,16 +20,16 @@ class InforCard extends Model
     /**
      * Quan hệ: Phiếu tin thuộc về một tài liệu
      */
-    public function document():belongsTo
+    public function document():BelongsTo
     {
-        return $this->belongsTo(Document::class);
+        return $this->belongsTo(Document::class,'document_id');
     }
 
     /**
      * Quan hệ: Người tạo phiếu tin
      */
-    public function creator(): belongsTo
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'created_by', 'user_id');
+        return $this->belongsTo(User::class, 'created_by');
     }
 }

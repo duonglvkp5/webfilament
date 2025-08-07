@@ -19,16 +19,16 @@ class StoredFile extends Model
     /**
      * Quan hệ: Thuộc về một tài liệu
      */
-    public function document():belongsTo
+    public function document():BelongsTo
     {
-        return $this->belongsTo(Document::class);
+        return $this->belongsTo(Document::class,'document_id');
     }
 
     /**
      * Quan hệ: Thuộc về một hộp lưu trữ
      */
-    public function box():belongsTo
+    public function box():BelongsTo
     {
-        return $this->belongsTo(StorageBox::class);
+        return $this->belongsTo(StorageBox::class,'box_id');
     }
 }

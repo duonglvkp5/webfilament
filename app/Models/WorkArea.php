@@ -18,7 +18,7 @@ class WorkArea extends Model
     /**
      * Quan hệ: Một WorkArea có nhiều Categories
      */
-    public function categories():hasMany
+    public function categories():HasMany
     {
         return $this->hasMany(Category::class);
     }

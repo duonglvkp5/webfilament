@@ -22,15 +22,15 @@ class StorageBox extends Model
     /**
      * Quan hệ: Hộp thuộc một kệ
      */
-    public function shelf():belongsTo
+    public function shelf():BelongsTo
     {
-        return $this->belongsTo(Shelf::class);
+        return $this->belongsTo(Shelf::class,'shelf_id');
     }
 
     /**
      * Quan hệ: Hộp chứa nhiều hồ sơ
      */
-    public function storedFiles():hasMany
+    public function storedFiles():HasMany
     {
         return $this->hasMany(StoredFile::class);
     }

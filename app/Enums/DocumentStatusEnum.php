@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum DocumentStatus: string
+enum DocumentStatusEnum: string
 {
     case AVAILABLE = 'available';
     case BORROWED = 'borrowed';

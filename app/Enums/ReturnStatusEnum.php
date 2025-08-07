@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum ReturnStatus: string
+enum ReturnStatusEnum: string
 {
     case RETURNED = 'returned';
     case NOT_RETURNED = 'not_returned';

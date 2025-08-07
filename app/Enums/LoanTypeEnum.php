@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum LoanType: string
+enum LoanTypeEnum: string
 {
     case EXPIRED = 'expired';
     case BORROWED = 'borrowed';

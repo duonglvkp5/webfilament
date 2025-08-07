@@ -19,7 +19,7 @@ class NumberingRule extends Model
     /**
      * Quan hệ: Một quy tắc đánh số có nhiều số hiệu tài liệu
      */
-    public function documentNumbers():hasMany
+    public function documentNumbers():HasMany
     {
         return $this->hasMany(DocumentNumber::class);
     }

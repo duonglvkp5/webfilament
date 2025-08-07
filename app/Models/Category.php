@@ -22,31 +22,31 @@ class Category extends Model
     /**
      * Quan hệ: Danh mục thuộc một phòng ban
      */
-    public function department() : belongsTo
+    public function department() : BelongsTo
     {
-        return $this->belongsTo(Department::class);
+        return $this->belongsTo(Department::class,'department_id');
     }
 
     /**
      * Quan hệ: Danh mục thuộc một mảng công việc
      */
-    public function workArea(): belongsTo
+    public function workArea(): BelongsTo
     {
-        return $this->belongsTo(WorkArea::class);
+        return $this->belongsTo(WorkArea::class,'work_area_id');
     }
 
     /**
      * Quan hệ: Danh mục áp dụng một chính sách lưu trữ
      */
-    public function retentionPolicy(): belongsTo
+    public function retentionPolicy(): BelongsTo
     {
-        return $this->belongsTo(RetentionPolicy::class);
+        return $this->belongsTo(RetentionPolicy::class,'retention_policy_id');
     }
 
     /**
      * Quan hệ: Một danh mục có nhiều tài liệu
      */
-    public function documents():hasMany
+    public function documents():HasMany
     {
         return $this->hasMany(Document::class);
     }

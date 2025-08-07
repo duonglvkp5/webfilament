@@ -22,31 +22,31 @@ class Document extends Model
     /**
      * Quan hệ: Tài liệu thuộc 1 danh mục
      */
-    public function category(): belongsTo
+    public function category(): BelongsTo
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Category::class,'category_id');
     }
 
     /**
      * Quan hệ: Tài liệu có thể gắn với 1 chính sách lưu trữ
      */
-    public function retentionPolicy(): belongsTo
+    public function retentionPolicy(): BelongsTo
     {
-        return $this->belongsTo(RetentionPolicy::class);
+        return $this->belongsTo(RetentionPolicy::class,'retention_policy_id');
     }
 
     /**
      * Quan hệ: Tài liệu có thể có số hiệu
      */
-    public function documentNumber():belongsTo
+    public function documentNumber():BelongsTo
     {
-        return $this->belongsTo(DocumentNumber::class);
+        return $this->belongsTo(DocumentNumber::class,'document_number_id');
     }
 
     /**
      * Quan hệ: Tài liệu có nhiều phiếu tin
      */
-    public function informationCards():hasMany
+    public function informationCards():HasMany
     {
         return $this->hasMany(InformationCard::class);
     }
@@ -54,7 +54,7 @@ class Document extends Model
     /**
      * Quan hệ: Tài liệu có nhiều mục lục
      */
-    public function tableOfContents():hasMany
+    public function tableOfContents():HasMany
     {
         return $this->hasMany(TableOfContent::class);
     }

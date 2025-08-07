@@ -10,8 +10,6 @@ class RetentionPolicy extends Model
 {
     use HasFactory;
 
-    protected $primaryKey = 'retention_policy_id';
-
     protected $fillable = [
         'duration',
         'expiration_date',
@@ -21,7 +19,7 @@ class RetentionPolicy extends Model
     /**
      * Quan hệ: Một chính sách bảo quản có thể áp dụng cho nhiều Category
      */
-    public function categories():hasMany
+    public function categories():HasMany
     {
         return $this->hasMany(Category::class);
     }
@@ -29,7 +27,7 @@ class RetentionPolicy extends Model
     /**
      * Quan hệ: Một chính sách bảo quản có thể áp dụng cho nhiều Document
      */
-    public function documents():hasMany
+    public function documents():HasMany
     {
         return $this->hasMany(Document::class);
     }

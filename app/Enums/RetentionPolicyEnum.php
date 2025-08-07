@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum UserStatusEnum: string {
+enum RetentionPolicyEnum: string {
     case SHORTTERM = 'short_term';
     case LONGTERM = 'long_term';
 }

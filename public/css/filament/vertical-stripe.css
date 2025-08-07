@@ -1,0 +1,9 @@
+table td,
+table th {
+    border-right: 1px solid #e5e7eb;
+}
+
+table td:last-child,
+table th:last-child {
+    border-right: none;
+}

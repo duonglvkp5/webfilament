@@ -19,8 +19,8 @@ class TableOfContent extends Model
     /**
      * Quan hệ: Mỗi mục lục thuộc một tài liệu
      */
-    public function document():belongsTo
+    public function document():BelongsTo
     {
-        return $this->belongsTo(Document::class);
+        return $this->belongsTo(Document::class,'document_id');
     }
 }

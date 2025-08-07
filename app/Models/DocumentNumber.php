@@ -20,15 +20,15 @@ class DocumentNumber extends Model
     /**
      * Quan hệ: Mỗi số hiệu thuộc một quy tắc đánh số
      */
-    public function numberingRule():belongsTo
+    public function numberingRule():BelongsTo
     {
-        return $this->belongsTo(NumberingRule::class);
+        return $this->belongsTo(NumberingRule::class,'rule_id');
     }
 
     /**
      * Quan hệ: Một số hiệu có thể gắn với một tài liệu
      */
-    public function document():hasOne
+    public function document():HasOne
     {
         return $this->hasOne(Document::class);
     }

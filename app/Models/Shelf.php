@@ -21,15 +21,15 @@ class Shelf extends Model
     /**
      * Quan hệ: Giá/kệ thuộc về một kho
      */
-    public function warehouse():belongsTo
+    public function warehouse():BelongsTo
     {
-        return $this->belongsTo(Warehouse::class);
+        return $this->belongsTo(Warehouse::class,'warehouse_id');
     }
 
     /**
      * Quan hệ: Một kệ có nhiều hộp lưu trữ
      */
-    public function storageBoxes():hasMany
+    public function storageBoxes():HasMany
     {
         return $this->hasMany(StorageBox::class);
     }

@@ -21,8 +21,8 @@ class Notification extends Model
     /**
      * Mỗi thông báo thuộc về một người dùng
      */
-    public function user(): belongsTo
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class,'user_id');
     }
 }
