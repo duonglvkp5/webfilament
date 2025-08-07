@@ -20,10 +20,9 @@ class StatsOverview extends BaseWidget
     protected function getStats(): array
     {
         return [
-            // Stat::make('Total Documents', Document::count())
             Stat::make('📄 Tổng số văn bản', Document::count())
                 ->description('Tính từ trước đến nay')
-                ->chart([7, 20, 15, 18, 21, 30, 25]) // Giả lập dữ liệu
+                ->chart([7, 20, 15, 18, 21, 30, 25])
                 ->color('primary'),
             Stat::make('👤 Tổng số người dùng', User::count())
                 ->description('Bao gồm cả quản trị viên')
@@ -32,7 +31,7 @@ class StatsOverview extends BaseWidget
             
             Stat::make('⌛ Số văn bản quá hạn mượn', BorrowedItem::count())
                 ->description('Chưa trả và quá hạn')
-                ->chart([7, 20, 15, 18, 21, 30, 25]) // Giả lập dữ liệu
+                ->chart([7, 20, 15, 18, 21, 30, 25])
                 ->color('danger'),
             Stat::make('🔔 Thông báo chưa đọc', Notification::where('is_read', true)->count())
                 ->description('Dành cho người dùng')

@@ -16,7 +16,7 @@ class TopBorrowedDocumentsChart extends ChartWidget
             ->groupBy('document_id')
             ->orderByDesc('borrow_count')
             ->take(5)
-            ->with('document') // assuming BorrowedItem belongsTo Document
+            ->with('document') 
             ->get();
 
         return [

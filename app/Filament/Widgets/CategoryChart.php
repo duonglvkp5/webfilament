@@ -11,7 +11,7 @@ class CategoryChart extends ChartWidget
     protected static ?int $sort = 3;
     protected function getData(): array
     {
-        $categories = Category::withCount('documents') // assuming relation: Category hasMany Documents
+        $categories = Category::withCount('documents') 
             ->orderByDesc('documents_count')
             ->take(5)
             ->get();

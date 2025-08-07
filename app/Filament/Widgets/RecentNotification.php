@@ -35,20 +35,6 @@ class RecentNotification extends BaseWidget
                     ->label('Nội dung')
                     ->limit(50),
 
-                // Tables\Columns\BadgeColumn::make('type')
-                //     ->label('Loại')
-                //     ->colors([
-                //         'expired' => 'danger',
-                //         'borrowed' => 'warning',
-                //         'returned' => 'success',
-                //     ])
-                //     ->formatStateUsing(fn ($state) => match ($state) {
-                //         'expired' => 'Hết hạn',
-                //         'borrowed' => 'Đã mượn',
-                //         'returned' => 'Đã trả',
-                //         default => 'Thông báo',
-                //     }),
-
                 Tables\Columns\BadgeColumn::make('is_read')
                     ->label('Trạng thái')
                     ->colors([

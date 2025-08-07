@@ -20,7 +20,7 @@ class ActiveUser extends BaseWidget
             )
             ->columns([
                 Tables\Columns\TextColumn::make('full_name')
-                    ->label('Tên đầy đủ'), // Optional: cho phép tìm kiếm
+                    ->label('Tên đầy đủ'), 
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label('Cập nhật gần nhất')
                     ->dateTime('d/m/Y H:i'),
