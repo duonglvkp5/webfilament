@@ -14,10 +14,16 @@ class Document extends Model
     protected $fillable = [
         'title',
         'description',
+        'main_file_path', 'main_file_type',
         'category_id',
         'retention_policy_id',
         'document_number_id',
     ];
+
+    public function files():HasMany
+    {
+        return $this->hasMany(DocumentFile::class);
+    }
 
     /**
      * Quan hệ: Tài liệu thuộc 1 danh mục

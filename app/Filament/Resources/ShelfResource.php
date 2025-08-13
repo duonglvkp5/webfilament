@@ -14,37 +14,52 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
 
+use Filament\Navigation\NavigationItem;
+use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Pages\CreateRecord;
+
 class ShelfResource extends Resource
 {
     protected static ?string $model = Shelf::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-bars-4';
-    protected static ?int $navigationSort = 1;
+    protected static ?string $navigationLabel = 'Shelves';
+    protected static ?int $navigationSort = 2;
     protected static ?string $navigationGroup = 'Storage Management';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\Grid::make(2)->schema([
-                    Forms\Components\Select::make('warehouse_id')
-                        ->label('Kho')
-                        ->relationship('warehouse', 'name')
-                        ->required(),
+                Forms\Components\Section::make('🗄️ Shelf Details')
+                    ->description('Enter shelf information for warehouse organization')
+                    ->schema([
+                        Forms\Components\Grid::make(2)->schema([
+                            Forms\Components\Select::make('warehouse_id')
+                                ->label('Warehouse')
+                                ->relationship('warehouse', 'name')
+                                ->searchable()
+                                ->placeholder('Select warehouse')
+                                ->required(),
 
-                    Forms\Components\TextInput::make('label')
-                        ->label('Nhãn kệ')
-                        ->required(),
+                            Forms\Components\TextInput::make('label')
+                                ->label('Shelf Label')
+                                ->placeholder('E.g. Shelf A1')
+                                ->required(),
 
-                    Forms\Components\TextInput::make('position')
-                        ->label('Vị trí')
-                        ->required(),
+                            Forms\Components\TextInput::make('position')
+                                ->label('Position')
+                                ->placeholder('E.g. Row 3, Column 2')
+                                ->required(),
 
-                    Forms\Components\TextInput::make('capacity')
-                        ->label('Sức chứa')
-                        ->numeric()
-                        ->nullable(),
-                ])
+                            Forms\Components\TextInput::make('capacity')
+                                ->label('Capacity')
+                                ->placeholder('Enter max capacity')
+                                ->suffix('items')
+                                ->numeric()
+                                ->nullable(),
+                        ]),
+                    ]),
             ]);
     }
 
@@ -66,7 +81,7 @@ class ShelfResource extends Resource
                     ->sortable(),
             ])
             ->paginated()
-            ->defaultSort('label')
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])
@@ -81,6 +96,24 @@ class ShelfResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function getNavigationItems(): array
+    {
+        return [
+            NavigationItem::make('Shelves')
+                ->icon('heroicon-o-bars-4')
+                ->sort(2)
+                ->group('Storage Management')
+                ->items([
+                    NavigationItem::make('Create Shelves')
+                        ->icon('heroicon-o-plus')
+                        ->url(static::getUrl('create'))
+                        ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.shelves.create')),
+                ])
+                ->url(static::getUrl('index'))
+                ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.shelves.index')),
+        ];
     }
 
     public static function getRelations(): array

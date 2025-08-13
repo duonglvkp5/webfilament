@@ -15,12 +15,17 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
 
+use Filament\Navigation\NavigationItem;
+use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Pages\CreateRecord;
+use Illuminate\Support\Facades\Storage;
+
 class TableOfContentResource extends Resource
 {
     protected static ?string $model = TableOfContent::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-list-bullet';
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 4;
     protected static ?string $navigationGroup = 'Document Management';
 
     public static function form(Form $form): Form
@@ -29,16 +34,21 @@ class TableOfContentResource extends Resource
             ->schema([
                 Forms\Components\Grid::make(2)->schema([
                     Forms\Components\Select::make('document_id')
-                        ->label('Tài liệu')
+                        ->label('Document')
+                        ->placeholder('Select a document...')
+                        ->searchable()
                         ->relationship('document', 'title')
                         ->required(),
 
                     Forms\Components\TextInput::make('section_title')
-                        ->label('Tiêu đề mục')
-                        ->required(),
+                        ->label('Section Title')
+                        ->placeholder('Enter section title...')
+                        ->required()
+                        ->maxLength(255),
 
                     Forms\Components\TextInput::make('page_number')
-                        ->label('Trang')
+                        ->label('Page Number')
+                        ->placeholder('e.g. 12')
                         ->numeric()
                         ->required(),
                 ])
@@ -53,7 +63,7 @@ class TableOfContentResource extends Resource
                 Tables\Columns\TextColumn::make('section_title')->sortable()->limit(50),
                 Tables\Columns\TextColumn::make('page_number')->sortable(),
             ])
-            ->defaultSort('page_number')
+            ->defaultSort('created_at', 'desc')
             ->paginated()
             ->filters([
                 //
@@ -69,6 +79,23 @@ class TableOfContentResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+    public static function getNavigationItems(): array
+    {
+        return [
+            NavigationItem::make('Table Of Content')
+                ->icon('heroicon-o-list-bullet')
+                ->group('Document Management')
+                ->sort(4)
+                ->items([
+                    NavigationItem::make('Create TableOfContent')
+                        ->icon('heroicon-o-plus')
+                        ->url(static::getUrl('create'))
+                        ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.table-of-contents.create')),
+                ])
+                ->url(static::getUrl('index'))
+                ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.table-of-contents.index')),
+        ];
     }
 
     public static function getRelations(): array

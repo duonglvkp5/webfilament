@@ -9,6 +9,8 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateDocumentNumber extends CreateRecord
 {
     protected static string $resource = DocumentNumberResource::class;
+    protected static ?string $navigationLabel = 'Create DocumentNumber'; // Cấp 2
+    protected static ?string $navigationParentItem = 'DocumentNumber'; 
     
     protected function getRedirectUrl(): string
     {

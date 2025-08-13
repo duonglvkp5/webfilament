@@ -14,6 +14,7 @@ class StoredFile extends Model
         'document_id',
         'box_id',
         'status',
+        'file_path', 'file_type', 'file_size'
     ];
 
     /**

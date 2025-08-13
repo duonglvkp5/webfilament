@@ -18,6 +18,12 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use pxlrbt\FilamentSpotlight\SpotlightPlugin;
+use Filament\Navigation\NavigationGroup;
+use Filament\Navigation\NavigationItem;
+use Filament\Facades\Filament;
+
+use App\Filament\Resources\WorkAreaResource;
+use Filament\Navigation\NavigationBuilder;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -27,6 +33,13 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('dashboard')
             ->path('dashboard')
+            ->navigationGroups([
+                'Master Data',
+                'Document Management',
+                'Loan/Circulation Management',
+                'Storage Management',
+                'System & User Management'
+            ])
             ->login()
             ->colors([
                 'primary' => Color::Amber,

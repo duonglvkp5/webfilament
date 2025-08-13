@@ -15,6 +15,7 @@ class BorrowedItem extends Model
         'document_id',
         'condition_before',
         'condition_after',
+        'file_path', 'file_type', 'file_size'
     ];
 
     /**

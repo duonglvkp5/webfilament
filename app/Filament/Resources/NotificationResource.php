@@ -15,6 +15,9 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
+use Filament\Navigation\NavigationItem;
+use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Pages\CreateRecord;
 
 class NotificationResource extends Resource
 {
@@ -28,38 +31,48 @@ class NotificationResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Grid::make(2)->schema([
-                    Forms\Components\Select::make('user_id')
-                        ->label('Người nhận')
-                        ->relationship('user', 'full_name')
-                        ->required(),
+                Forms\Components\Section::make('📢 Notification Details')
+                    ->description('Fill in the information to send a notification')
+                    ->schema([
+                        Forms\Components\Grid::make(2)->schema([
+                            Forms\Components\Select::make('user_id')
+                                ->label('Recipient')
+                                ->relationship('user', 'full_name')
+                                ->searchable()
+                                ->placeholder('Select recipient')
+                                ->required(),
 
-                    Forms\Components\Select::make('type')
-                        ->label('Loại')
-                        ->options([
-                            'expired' => LoanTypeEnum::EXPIRED->value,
-                            'borrowed' => LoanTypeEnum::BORROWED->value,
-                            'returned' => LoanTypeEnum::RETURNED->value,
-                        ])
-                        ->required(),
+                            Forms\Components\Select::make('type')
+                                ->label('Type')
+                                ->options([
+                                    'expired' => LoanTypeEnum::EXPIRED->value,
+                                    'borrowed' => LoanTypeEnum::BORROWED->value,
+                                    'returned' => LoanTypeEnum::RETURNED->value,
+                                ])
+                                ->placeholder('Select type')
+                                ->required(),
 
-                    Forms\Components\Textarea::make('content')
-                        ->label('Nội dung')
-                        ->rows(3)
-                        ->required(),
+                            Forms\Components\DateTimePicker::make('sent_at')
+                                ->label('Sending Time')
+                                ->placeholder('Choose sending time')
+                                ->required(),
 
-                    Forms\Components\DateTimePicker::make('sent_at')
-                        ->label('Thời gian gửi')
-                        ->required(),
+                            Forms\Components\Select::make('is_read')
+                                ->label('Read Status')
+                                ->options([
+                                    0 => 'Unread',
+                                    1 => 'Read',
+                                ])
+                                ->default(0)
+                                ->required(),
+                        ]),
 
-                    Forms\Components\Select::make('is_read')
-                        ->label('Đã đọc')
-                        ->options([
-                            0 => 'Chưa đọc',
-                            1 => 'Đã đọc',
-                        ])
-                        ->required(),
-                ])
+                        Forms\Components\Textarea::make('content')
+                            ->label('Content')
+                            ->placeholder('Enter notification content...')
+                            ->rows(4)
+                            ->required(),
+                    ]),
             ]);
     }
 
@@ -67,17 +80,34 @@ class NotificationResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('user.full_name'),
+                Tables\Columns\TextColumn::make('user.full_name')
+                    ->label('Sender')
+                    ->searchable()
+                    ->sortable(),
                 Tables\Columns\BadgeColumn::make('type')
-                    ->colors([
-                        'expired' => 'warning',
-                        'returned' => 'success',
-                        'borrowed' => 'borrowed'
-                    ]),
-                Tables\Columns\TextColumn::make('content')->limit(50),
-                Tables\Columns\TextColumn::make('sent_at')->since(),
+                    ->label('Status')
+                    ->color(fn ($state) => match ($state) {
+                        'expired' => 'warning',   
+                        'borrowed' => 'danger',    
+                        'returned' => 'success',  
+                        default => 'gray',
+                    })
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('content')
+                    ->label('Content')
+                    ->limit(50)
+                    ->tooltip(fn ($record) => $record->content)
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('sent_at')
+                    ->label('Sent')
+                    ->since()
+                    ->sortable(),
                 Tables\Columns\IconColumn::make('is_read')
-                    ->boolean(),
+                    ->label('Read')
+                    ->boolean()
+                    ->trueIcon('heroicon-o-check-circle')
+                    ->falseIcon('heroicon-o-x-circle')
+                    ->alignCenter(),
             ])
             ->defaultSort('sent_at', 'desc')
             ->paginated()
@@ -95,6 +125,23 @@ class NotificationResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+    public static function getNavigationItems(): array
+    {
+        return [
+            NavigationItem::make('Notification')
+                ->icon('heroicon-o-bell')
+                ->group('System & User Management')
+                ->sort(4)
+                ->items([
+                    NavigationItem::make('Create Notification')
+                        ->icon('heroicon-o-plus')
+                        ->url(static::getUrl('create'))
+                        ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.notifications.create')),
+                ])
+                ->url(static::getUrl('index'))
+                ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.notifications.index')),
+        ];
     }
 
     public static function getRelations(): array

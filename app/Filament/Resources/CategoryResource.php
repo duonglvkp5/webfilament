@@ -14,13 +14,16 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
 
+use Filament\Navigation\NavigationItem;
+use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Pages\CreateRecord;
 
 class CategoryResource extends Resource
 {
     protected static ?string $model = Category::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
+    protected static ?string $navigationLabel = 'Category';
     protected static ?int $navigationSort = 3;
     protected static ?string $navigationGroup = 'Master Data';
 
@@ -28,31 +31,37 @@ class CategoryResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
-                    ->label('Name')
-                    ->required(),
+                Forms\Components\Section::make('📁 Category Information')
+                    ->description('Fill in the details to create a new category')
+                    ->schema([
+                        Forms\Components\Grid::make(2)->schema([
+                            Forms\Components\TextInput::make('name')
+                                ->label('Name')
+                                ->required(),
 
-                Forms\Components\TextInput::make('project_name')
-                    ->label('ProjectName')
-                    ->nullable(),
+                            Forms\Components\TextInput::make('project_name')
+                                ->label('Project Name')
+                                ->nullable(),
 
-                Forms\Components\Select::make('work_area_id')
-                    ->label('WorkAreaName')
-                    ->relationship('workArea', 'name')
-                    ->searchable()
-                    ->required(),
+                            Forms\Components\Select::make('work_area_id')
+                                ->label('Work Area')
+                                ->relationship('workArea', 'name')
+                                ->searchable()
+                                ->required(),
 
-                Forms\Components\Select::make('department_id')
-                    ->label('DepartmentName')
-                    ->relationship('department', 'name')
-                    ->searchable()
-                    ->required(),
+                            Forms\Components\Select::make('department_id')
+                                ->label('Department')
+                                ->relationship('department', 'name')
+                                ->searchable()
+                                ->required(),
 
-                Forms\Components\Select::make('retention_policy_id')
-                    ->label('RetentionPolicyType')
-                    ->relationship('retentionPolicy', 'policy_type')
-                    ->searchable()
-                    ->nullable(),
+                            Forms\Components\Select::make('retention_policy_id')
+                                ->label('Retention Policy')
+                                ->relationship('retentionPolicy', 'policy_type')
+                                ->searchable()
+                                ->nullable(),
+                        ]),
+                    ]),
             ]);
     }
 
@@ -62,17 +71,14 @@ class CategoryResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('name')
                     ->label('Name')
-                    ->extraAttributes(['class' => 'border-r border-red-500'])
                     ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('project_name')
                     ->label('ProjectName')
-                    ->extraAttributes(['class' => 'border-r border-red-500'])
                     ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('workArea.name')
                     ->label('WorkAreaName')
-                    ->extraAttributes(['class' => 'border-r border-red-500'])
                     ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('department.name')
@@ -82,9 +88,14 @@ class CategoryResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('retentionPolicy.policy_type')
                     ->label('RetentionPolicyType')
-                    ->sortable()
-                    ->searchable(),
+                    ->color(fn ($state) => match ($state) {
+                        'short_term' => 'warning',
+                        'long_term' => 'success',
+                        default => 'gray',
+                    })
+                    ->sortable(),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])
@@ -99,6 +110,24 @@ class CategoryResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function getNavigationItems(): array
+    {
+        return [
+            NavigationItem::make('Category')
+                ->icon('heroicon-o-rectangle-stack')
+                ->group('Master Data')
+                ->sort(3)
+                ->items([
+                    NavigationItem::make('Create Category')
+                        ->icon('heroicon-o-plus')
+                        ->url(static::getUrl('create'))
+                        ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.categories.create')),
+                ])
+                ->url(static::getUrl('index'))
+                ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.categories.index')),
+        ];
     }
 
     public static function getRelations(): array

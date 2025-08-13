@@ -14,6 +14,10 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
 
+use Filament\Navigation\NavigationItem;
+use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Pages\CreateRecord;
+
 class DepartmentResource extends Resource
 {
     protected static ?string $model = Department::class;
@@ -26,18 +30,27 @@ class DepartmentResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
-                    ->label('DepartmentName')
-                    ->required(),
+                Forms\Components\Section::make('🏢 Department Information')
+                    ->description('Enter details to create a new department')
+                    ->schema([
+                        Forms\Components\Grid::make(2)->schema([
+                            Forms\Components\TextInput::make('name')
+                                ->label('Department Name')
+                                ->placeholder('E.g. Human Resources')
+                                ->required(),
 
-                Forms\Components\TextInput::make('code')
-                    ->label('DepartmentCode')
-                    ->required()
-                    ->unique(),
+                            Forms\Components\TextInput::make('code')
+                                ->label('Department Code')
+                                ->placeholder('E.g. HR001')
+                                ->required()
+                                ->unique(),
 
-                Forms\Components\TextInput::make('location')
-                    ->label('Location')
-                    ->nullable(),
+                            Forms\Components\TextInput::make('location')
+                                ->label('Location')
+                                ->placeholder('E.g. Building A, Floor 3')
+                                ->nullable(),
+                        ]),
+                    ]),
             ]);
     }
 
@@ -56,6 +69,7 @@ class DepartmentResource extends Resource
                     ->label('Location')
                     ->searchable(),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])
@@ -70,6 +84,24 @@ class DepartmentResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function getNavigationItems(): array
+    {
+        return [
+            NavigationItem::make('Departments')
+                ->icon('heroicon-o-rectangle-stack')
+                ->group('System & User Management')
+                ->sort(3)
+                ->items([
+                    NavigationItem::make('Create Department')
+                        ->icon('heroicon-o-plus')
+                        ->url(static::getUrl('create'))
+                        ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.departments.create')),
+                ])
+                ->url(static::getUrl('index'))
+                ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.departments.index')),
+        ];
     }
 
     public static function getRelations(): array

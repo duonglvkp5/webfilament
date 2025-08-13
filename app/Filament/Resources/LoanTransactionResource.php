@@ -16,11 +16,16 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
 
+use Filament\Navigation\NavigationItem;
+use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Pages\CreateRecord;
+
 class LoanTransactionResource extends Resource
 {
     protected static ?string $model = LoanTransaction::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-arrow-path';
+    protected static ?string $navigationLabel = 'LoanTransaction';
     protected static ?int $navigationSort = 0;
     protected static ?string $navigationGroup = 'Loan/Circulation Management';
 
@@ -28,33 +33,40 @@ class LoanTransactionResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Grid::make(2)->schema([
-                    Forms\Components\Select::make('user_id')
-                        ->label('Người mượn')
-                        ->relationship('user', 'full_name')
-                        ->searchable()
-                        ->required(),
+                Forms\Components\Section::make('Loan Information')
+                    ->description('Details about the borrowing transaction')
+                    ->schema([
+                        Forms\Components\Grid::make(2)->schema([
+                            Forms\Components\Select::make('user_id')
+                                ->label('Borrower')
+                                ->relationship('user', 'full_name')
+                                ->searchable()
+                                ->placeholder('Select a user')
+                                ->required(),
 
-                    Forms\Components\DatePicker::make('loan_date')
-                        ->label('Ngày mượn')
-                        ->required(),
+                            Forms\Components\DatePicker::make('loan_date')
+                                ->label('Loan Date')
+                                ->required(),
 
-                    Forms\Components\DatePicker::make('return_date')
-                        ->label('Ngày trả')
-                        ->nullable(),
+                            Forms\Components\TextInput::make('purpose')
+                                ->label('Purpose')
+                                ->placeholder('Enter purpose of loan')
+                                ->required(),
 
-                    Forms\Components\TextInput::make('purpose')
-                        ->label('Mục đích')
-                        ->required(),
+                            Forms\Components\DatePicker::make('return_date')
+                                ->label('Return Date')
+                                ->placeholder('Select return date')
+                                ->nullable(),
 
-                    Forms\Components\Select::make('status')
-                        ->label('Trạng thái')
-                        ->options([
-                            'returned' => ReturnStatusEnum::RETURNED->value,
-                            'not_returned' => ReturnStatusEnum::NOT_RETURNED->value,
-                        ])
-                        ->required(),
-                ])
+                            Forms\Components\Select::make('status')
+                                ->label('Status')
+                                ->options([
+                                    'returned' => ReturnStatusEnum::RETURNED->value,
+                                    'not_returned' => ReturnStatusEnum::NOT_RETURNED->value,
+                                ])
+                                ->required(),
+                        ]),
+                    ]),
             ]);
     }
 
@@ -70,12 +82,14 @@ class LoanTransactionResource extends Resource
                     ->date(),
                 Tables\Columns\TextColumn::make('purpose'),
                 Tables\Columns\BadgeColumn::make('status')
-                    ->colors([
+                    ->color(fn ($state) => match ($state) {
                         'not_returned' => 'warning',
-                        'returned' => 'success',
-                    ]),
+                        'returned' => 'success', 
+                        default => 'gray',
+                    })
+                    ->sortable(),
             ])
-            ->defaultSort('loan_date', 'desc')
+            ->defaultSort('created_at', 'desc')
             ->paginated()
             ->filters([
                 //
@@ -91,6 +105,24 @@ class LoanTransactionResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function getNavigationItems(): array
+    {
+        return [
+            NavigationItem::make('Loan Transaction')
+                ->icon('heroicon-o-arrow-path')
+                ->group('Loan/Circulation Management')
+                ->sort(0)
+                ->items([
+                    NavigationItem::make('Create LoanTransaction')
+                        ->icon('heroicon-o-plus')
+                        ->url(static::getUrl('create'))
+                        ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.loan-transactions.create')),
+                ])
+                ->url(static::getUrl('index'))
+                ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.loan-transactions.index')),
+        ];
     }
 
     public static function getRelations(): array

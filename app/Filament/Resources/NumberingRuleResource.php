@@ -14,12 +14,16 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
 
+use Filament\Navigation\NavigationItem;
+use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Pages\CreateRecord;
+
 class NumberingRuleResource extends Resource
 {
     protected static ?string $model = NumberingRule::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-hashtag';
-
+    protected static ?string $navigationLabel = 'Numbering Rule';
     protected static ?int $navigationSort = 2;
     protected static ?string $navigationGroup = 'Master Data';
 
@@ -27,17 +31,28 @@ class NumberingRuleResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('rule_name')
-                    ->required(),
+                Forms\Components\Section::make('🔢 Numbering Rule Details')
+                    ->description('Define the structure and description of your numbering rule')
+                    ->schema([
+                        Forms\Components\Grid::make(2)->schema([
+                            Forms\Components\TextInput::make('rule_name')
+                                ->label('Rule Name')
+                                ->placeholder('Enter rule name')
+                                ->required(),
 
-                Forms\Components\TextInput::make('pattern')
-                    ->required()
-                    ->placeholder('{year}-{work_area}-{seq}'),
+                            Forms\Components\TextInput::make('pattern')
+                                ->label('Pattern')
+                                ->placeholder('{year}-{work_area}-{seq}')
+                                ->required(),
+                        ]),
 
-                Forms\Components\MarkdownEditor::make('description')
-                    ->maxLength(1000)
-                    ->nullable()
-                    ->columnSpan('full'),
+                        Forms\Components\MarkdownEditor::make('description')
+                            ->label('Description')
+                            ->placeholder('Describe the purpose or logic of this rule...')
+                            ->maxLength(1000)
+                            ->nullable()
+                            ->columnSpan('full'),
+        ]),
             ]);
     }
 
@@ -50,6 +65,7 @@ class NumberingRuleResource extends Resource
                 Tables\Columns\TextColumn::make('description')->limit(50),
                 Tables\Columns\TextColumn::make('created_at')->dateTime(),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])
@@ -64,6 +80,24 @@ class NumberingRuleResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function getNavigationItems(): array
+    {
+        return [
+            NavigationItem::make('Numbering Rule')
+                ->icon('heroicon-o-hashtag')
+                ->group('Master Data')
+                ->sort(2)
+                ->items([
+                    NavigationItem::make('Create NumberingRule')
+                        ->icon('heroicon-o-plus')
+                        ->url(static::getUrl('create'))
+                        ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.numbering-rules.create')),
+                ])
+                ->url(static::getUrl('index'))
+                ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.numbering-rules.index')),
+        ];
     }
 
     public static function getRelations(): array

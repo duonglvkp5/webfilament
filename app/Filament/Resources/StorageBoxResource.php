@@ -15,42 +15,65 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
 
+use Filament\Navigation\NavigationItem;
+use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Pages\CreateRecord;
+
 class StorageBoxResource extends Resource
 {
     protected static ?string $model = StorageBox::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-archive-box';
-    protected static ?int $navigationSort = 2;
+    protected static ?string $navigationLabel = 'StorageBox';
+    protected static ?int $navigationSort = 3;
     protected static ?string $navigationGroup = 'Storage Management';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\Grid::make(2)->schema([
-                    Forms\Components\Select::make('shelf_id')
-                        ->label('Giá / Kệ')
-                        ->relationship('shelf', 'label')
-                        ->required(),
+                Forms\Components\Section::make('📦 Box Information')
+                    ->description('Fill in the details of the storage box')
+                    ->schema([
+                        Forms\Components\Grid::make()
+                            ->columns([
+                                'default' => 1,
+                                'md' => 2,
+                                'xl' => 3,
+                            ])
+                            ->schema([
+                                Forms\Components\Select::make('shelf_id')
+                                    ->label('Shelf')
+                                    ->relationship('shelf', 'label')
+                                    ->searchable()
+                                    ->placeholder('Select shelf')
+                                    ->required(),
 
-                    Forms\Components\TextInput::make('box_code')
-                        ->label('Mã hộp')
-                        ->required(),
+                                Forms\Components\TextInput::make('box_code')
+                                    ->label('Box Code')
+                                    ->placeholder('E.g. BX-001')
+                                    ->required(),
 
-                    Forms\Components\TextInput::make('box_type')
-                        ->label('Loại hộp')
-                        ->required(),
+                                Forms\Components\TextInput::make('box_type')
+                                    ->label('Box Type')
+                                    ->placeholder('E.g. Archive, Legal')
+                                    ->required(),
 
-                    Forms\Components\TextInput::make('document_count')
-                        ->label('Số hồ sơ')
-                        ->numeric()
-                        ->nullable(),
+                                Forms\Components\TextInput::make('document_count')
+                                    ->label('Document Count')
+                                    ->placeholder('Number of documents')
+                                    ->numeric()
+                                    ->suffix('docs')
+                                    ->nullable(),
 
-                    Forms\Components\TextInput::make('page_count')
-                        ->label('Số trang')
-                        ->numeric()
-                        ->nullable(),
-                ])
+                                Forms\Components\TextInput::make('page_count')
+                                    ->label('Page Count')
+                                    ->placeholder('Total pages')
+                                    ->numeric()
+                                    ->suffix('pages')
+                                    ->nullable(),
+                            ]),
+                    ]),
             ]);
     }
 
@@ -66,7 +89,7 @@ class StorageBoxResource extends Resource
                 Tables\Columns\TextColumn::make('page_count'),
             ])
             ->paginated()
-            ->defaultSort('box_code')
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])
@@ -81,6 +104,24 @@ class StorageBoxResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function getNavigationItems(): array
+    {
+        return [
+            NavigationItem::make('Storage Box')
+                ->icon('heroicon-o-archive-box')
+                ->group('Storage Management')
+                ->sort(3)
+                ->items([
+                    NavigationItem::make('Create StorageBox')
+                        ->icon('heroicon-o-plus')
+                        ->url(static::getUrl('create'))
+                        ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.storage-boxes.create')),
+                ])
+                ->url(static::getUrl('index'))
+                ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.storage-boxes.index')),
+        ];
     }
 
     public static function getRelations(): array

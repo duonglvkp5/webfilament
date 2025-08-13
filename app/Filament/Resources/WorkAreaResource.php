@@ -14,11 +14,16 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
 
+use Filament\Navigation\NavigationItem;
+use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Pages\CreateRecord;
+
 class WorkAreaResource extends Resource
 {
     protected static ?string $model = WorkArea::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-briefcase';
+    protected static ?string $navigationLabel = 'WorkArea';
     protected static ?int $navigationSort = 0;
     protected static ?string $navigationGroup = 'Master Data';
 
@@ -26,12 +31,22 @@ class WorkAreaResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
-                ->required(),
+                Forms\Components\Section::make('🏗️ Work Area Details')
+                    ->description('Enter the name and code for the new work area')
+                    ->schema([
+                        Forms\Components\Grid::make(2)->schema([
+                            Forms\Components\TextInput::make('name')
+                                ->label('Work Area Name')
+                                ->placeholder('Enter name')
+                                ->required(),
 
-                Forms\Components\TextInput::make('code')
-                    ->required()
-                    ->unique(),
+                            Forms\Components\TextInput::make('code')
+                                ->label('Work Area Code')
+                                ->placeholder('Enter unique code')
+                                ->required()
+                                ->unique(),
+                        ]),
+                    ]),
             ]);
     }
 
@@ -40,11 +55,12 @@ class WorkAreaResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('name')
-                ->searchable(),
+                    ->searchable(),
 
                 Tables\Columns\TextColumn::make('code')
-                ->searchable(),
+                    ->searchable(),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])
@@ -59,6 +75,24 @@ class WorkAreaResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function getNavigationItems(): array
+    {
+        return [
+            NavigationItem::make('Work Area')
+                ->icon('heroicon-o-briefcase')
+                ->group('Master Data')
+                ->sort(0)
+                ->items([
+                    NavigationItem::make('Create WorkArea')
+                        ->icon('heroicon-o-plus')
+                        ->url(static::getUrl('create'))
+                        ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.work-areas.create')),
+                ])
+                ->url(static::getUrl('index'))
+                ->isActiveWhen(fn () => request()->routeIs('filament.dashboard.resources.work-areas.index')),
+        ];
     }
 
     public static function getRelations(): array
